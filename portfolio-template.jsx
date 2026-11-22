@@ -2,28 +2,74 @@ import { useState, useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /* ═══════════════════════════════════════════════
-   BRANDON THACKWELL — CYBERSECURITY PORTFOLIO
-   Built with obsessive attention to craft.
+   BRANDON THACKWELL — PORTFOLIO
+   IT & technical support · AI automation · security
    ═══════════════════════════════════════════════ */
 
-// ★ PASTE YOUR GOOGLE DRIVE RESUME LINK HERE ★
-// Make sure the file sharing is set to "Anyone with the link can view"
-const RESUME_URL = "https://docs.google.com/document/d/1xNaleHzdWYaDJVfQvdHR80WI4LOj0fFdmmov7OEVT0Q/preview?tab=t.0";
+// Google Doc resume, shared as "Anyone with the link can view"
+const RESUME_URL = "https://docs.google.com/document/d/1r0EBYtUdedDnGDTdwPqbb0fYgpyR4-Dm55RVSw2XVLA/preview";
+
+// Contact details live here so they change in one place
+const CONTACT_EMAIL = "b.thackwell@icloud.com";
+const CONTACT_PHONE = "(951) 282-7553";
+const YOUTUBE_URL = "https://www.youtube.com/@BrandonThackwell";
 
 const PROJECTS = [
   {
     id: 1,
+    title: "AI Agent Crew",
+    category: "AI Agents / Operations",
+    year: "2026",
+    description: "Designed and ran a five-agent AI team (producer, researcher, editor, thumbnail designer, packager) that produced a YouTube video in 48 hours. Wrote each agent's role, handoff rules, acceptance checks and permission policies, then measured the results instead of trusting them: 7 of 10 randomly checked research claims held up, and half of the AI's edits survived review.",
+    tech: ["Grok Bot", "Multi-Agent Design", "Prompt Briefs", "Evaluation", "Google Drive"],
+    color: "#E8FC73",
+    image: "/images/agent-crew.svg",
+    url: YOUTUBE_URL,
+    linkLabel: "Watch on YouTube →",
+  },
+  {
+    id: 2,
+    title: "Cutroom",
+    category: "AI Pipeline / Video",
+    year: "2026",
+    description: "An AI video-editing pipeline in progress. Agents (a storyboarder, scene writers and a critic) turn a raw talking-head recording into an edited video with word-timed graphics, captions and sound, then hand it off to DaVinci Resolve. Every decision and lesson is written down so anyone can pick the project up cold.",
+    tech: ["Claude Code", "Python", "TypeScript", "Remotion", "DaVinci Resolve"],
+    color: "#73D8FC",
+    image: "/images/cutroom.svg",
+  },
+  {
+    id: 3,
+    title: "Morsel",
+    category: "Full-Stack / AI Automation",
+    year: "2026",
+    description: "A phone web app that replaced a paid nutrition tracker. Meals are logged by voice or text in seconds; a scheduled Claude Code task analyzes each entry in the background and writes the results to PostgreSQL. Secrets stay out of the code, and the agent can reach the database through one API only.",
+    tech: ["React", "TypeScript", "Supabase", "PostgreSQL", "Cloudflare Workers"],
+    color: "#FC73A8",
+    image: "/images/morsel.svg",
+  },
+  {
+    id: 4,
+    title: "Self-Hosted Agent Team",
+    category: "Linux / Systems",
+    year: "2026",
+    description: "Setting up a team of AI agent roles on a home Linux server: a chief-of-staff agent that routes work to specialists, per-task model routing, scheduled jobs, a non-admin service account, and weekly encrypted backups with a tested restore. In progress.",
+    tech: ["Linux", "Python", "Cron", "restic", "Agent Orchestration"],
+    color: "#B473FC",
+    image: "/images/hermes.svg",
+  },
+  {
+    id: 5,
     title: "Home Pentest Lab",
-    category: "Red Team / Lab",
-    year: "2025",
-    description: "Built and maintained a virtualized penetration testing environment using Kali Linux and intentionally vulnerable target VMs. Practiced reconnaissance, vulnerability scanning, exploitation, and post-exploitation techniques in an isolated sandbox.",
-    tech: ["Kali Linux", "Metasploit", "Nmap", "Wireshark"],
+    category: "Security / Lab",
+    year: "2025–26",
+    description: "An isolated VirtualBox lab with Kali Linux, Metasploitable 2 and DVWA on a host-only network. Ten documented exploitation write-ups (vsftpd, Samba, Tomcat, MySQL, web apps and more), each with methodology, commands and remediation steps, plus HackTheBox and TryHackMe work.",
+    tech: ["Kali Linux", "Metasploit", "Nmap", "Wireshark", "Burp Suite"],
     color: "#E8FC73",
     image: "/images/kali-hero.png",
     url: "https://github.com/bramdonthackwell12-blip/home-pentest-lab",
   },
   {
-    id: 2,
+    id: 6,
     title: "x86 Assembly Coursework",
     category: "Systems Programming",
     year: "2025",
@@ -34,7 +80,7 @@ const PROJECTS = [
     url: "https://github.com/bramdonthackwell12-blip/x86-assembly-coursework",
   },
   {
-    id: 3,
+    id: 7,
     title: "C++ & Data Structures",
     category: "OOP / Algorithms",
     year: "2025",
@@ -45,7 +91,7 @@ const PROJECTS = [
     url: "https://github.com/bramdonthackwell12-blip/cpp-data-structures-coursework",
   },
   {
-    id: 4,
+    id: 8,
     title: "Ethical Hacking & Security+",
     category: "Cybersecurity",
     year: "2020",
@@ -58,12 +104,12 @@ const PROJECTS = [
 ];
 
 const SKILLS = [
-  { name: "C / C++ Programming", level: 92 },
-  { name: "Ethical Hacking", level: 85 },
-  { name: "Network Security", level: 88 },
-  { name: "x86 Assembly", level: 85 },
-  { name: "Linux / Kali", level: 85 },
-  { name: "Python", level: 78 },
+  { name: "Troubleshooting", level: 88 },
+  { name: "Customer Communication", level: 92 },
+  { name: "AI Agents & Automation", level: 90 },
+  { name: "Networking & Security", level: 85 },
+  { name: "Windows / Linux", level: 82 },
+  { name: "Python / C++", level: 80 },
 ];
 
 const EDUCATION = [
@@ -86,7 +132,7 @@ const EDUCATION = [
     institution: "Coastline College",
     degree: "AS — Computer Networking: Security",
     detail: "Ethical Hacking (A), PenTest+ (A), Advanced Security Practices (A), Server+ (A), Network+, A+ Essentials, Python Programming",
-    period: "Dec 2020",
+    period: "Jun 2022",
     gpa: "GPA 3.6 · Honor's List",
     status: "complete",
   },
@@ -94,7 +140,7 @@ const EDUCATION = [
     institution: "Coastline College",
     degree: "AA — Math & Science",
     detail: "Liberal Arts focus on mathematics and natural sciences",
-    period: "Dec 2020",
+    period: "Jun 2022",
     gpa: "GPA 3.6",
     status: "complete",
   },
@@ -112,7 +158,7 @@ const CERTIFICATIONS = [
     name: "CompTIA Security+",
     code: "SY0-701",
     status: "In Progress",
-    target: "Target: June 2026",
+    target: "Exam target: Spring 2027",
     current: true,
   },
   {
@@ -428,7 +474,7 @@ function ProjectCard({ project, index }) {
           <img src={project.image} alt={project.title} style={{ width: "100%", height: "100%", objectFit: "cover", transform: hovered ? "scale(1.05)" : "scale(1)", transition: "transform 0.8s cubic-bezier(0.33,1,0.68,1)", filter: "brightness(0.55) saturate(1.2) hue-rotate(-10deg)" }} />
           <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg, ${project.color}20, transparent)` }} />
           <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: hovered ? 1 : 0, transition: "opacity 0.4s" }}>
-            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: "#fff", background: "rgba(0,0,0,0.6)", backdropFilter: "blur(10px)", padding: "12px 28px", borderRadius: 100, letterSpacing: 2, textTransform: "uppercase", border: "1px solid rgba(255,255,255,0.15)" }}>{project.url ? "View on GitHub →" : "View Case Study →"}</span>
+            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: "#fff", background: "rgba(0,0,0,0.6)", backdropFilter: "blur(10px)", padding: "12px 28px", borderRadius: 100, letterSpacing: 2, textTransform: "uppercase", border: "1px solid rgba(255,255,255,0.15)" }}>{project.linkLabel || (project.url ? "View on GitHub →" : "Private repo · walkthrough on request")}</span>
           </div>
         </div>
       </div>
@@ -437,7 +483,7 @@ function ProjectCard({ project, index }) {
 }
 
 function Marquee() {
-  const items = ["PENETRATION TESTING", "NETWORK SECURITY", "ETHICAL HACKING", "KALI LINUX", "METASPLOIT", "WIRESHARK", "NMAP", "C++", "PYTHON", "X86 ASSEMBLY", "VULNERABILITY ASSESSMENT", "INCIDENT RESPONSE"];
+  const items = ["IT SUPPORT", "TROUBLESHOOTING", "AI AGENTS", "AUTOMATION", "CLAUDE CODE", "CUSTOMER SUCCESS", "NETWORK SECURITY", "WINDOWS & LINUX", "ETHICAL HACKING", "PYTHON", "SUPABASE", "INCIDENT RESPONSE"];
   return (
     <div style={{ overflow: "hidden", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)", padding: "20px 0" }}>
       <div style={{ display: "flex", gap: 60, whiteSpace: "nowrap", animation: "marquee 45s linear infinite", width: "max-content" }}>
@@ -665,27 +711,30 @@ export default function Portfolio() {
           <div style={{ position: "relative", zIndex: 2 }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 40, opacity: loaded ? 1 : 0, animation: loaded ? "fadeUp 0.8s ease-out 0.2s both" : "none" }}>
               <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E8FC73", animation: "pulse 2s ease-in-out infinite" }} />
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#E8FC73", letterSpacing: 2, textTransform: "uppercase" }}>Open to opportunities</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#E8FC73", letterSpacing: 2, textTransform: "uppercase" }}>Open to IT, support &amp; security roles</span>
             </div>
 
             <h1 className="hero-title" style={{
-              fontFamily: "'Instrument Serif', serif", fontSize: 112, fontWeight: 400, lineHeight: 0.98, maxWidth: 800,
+              fontFamily: "'Instrument Serif', serif", fontSize: 104, fontWeight: 400, lineHeight: 0.98, maxWidth: 860,
               opacity: loaded ? 1 : 0, animation: loaded ? "fadeUp 1s ease-out 0.4s both" : "none",
             }}>
-              <span style={{ color: "#fff" }}>I break </span>
-              <span style={{ color: "#888" }}>systems</span>
+              <span style={{ color: "#fff" }}>I fix </span>
+              <span style={{ color: "#888" }}>systems,</span>
               <br />
-              <span style={{ color: "#fff" }}>to make them </span>
-              <span style={{ color: "#E8FC73", fontStyle: "italic" }}>stronger.</span>
+              <span style={{ color: "#fff" }}>automate with </span>
+              <span style={{ color: "#888" }}>AI,</span>
+              <br />
+              <span style={{ color: "#fff" }}>and keep them </span>
+              <span style={{ color: "#E8FC73", fontStyle: "italic" }}>secure.</span>
             </h1>
 
             <p style={{
-              fontFamily: "'DM Sans', sans-serif", fontSize: 18, color: "#666", maxWidth: 520, lineHeight: 1.7, marginTop: 44,
+              fontFamily: "'DM Sans', sans-serif", fontSize: 18, color: "#777", maxWidth: 560, lineHeight: 1.7, marginTop: 44,
               opacity: loaded ? 1 : 0, animation: loaded ? "fadeUp 1s ease-out 0.6s both" : "none",
             }}>
-              Cybersecurity professional specializing in ethical hacking, penetration testing,
-              and network defense. Two associate degrees, currently pursuing CompTIA Security+
-              and transferring to CSUSM for a BS in Software Engineering.
+              IT and technical support candidate who builds with AI. Two associate degrees in networking,
+              security and math, CompTIA Security+ in progress, and a 2026 portfolio of AI agent and
+              automation projects, backed by years of fast, customer-facing problem solving.
             </p>
 
             <div className="hero-cta-row" style={{
@@ -711,9 +760,9 @@ export default function Portfolio() {
         <section className="resp-section" style={{ padding: "100px 48px" }}>
           <div className="stat-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 1, background: "rgba(255,255,255,0.06)", borderRadius: 16, overflow: "hidden" }}>
             {[
+              { number: 4, suffix: "", label: "AI Projects in 2026", decimals: 0 },
+              { number: 10, suffix: "", label: "Lab Write-ups", decimals: 0 },
               { number: 2, suffix: "", label: "Associate Degrees", decimals: 0 },
-              { number: 3.6, suffix: "", label: "Coastline GPA", decimals: 1 },
-              { number: 14, suffix: "+", label: "Security & CS Courses", decimals: 0 },
               { number: 4.0, suffix: "", label: "Most Recent Semester", decimals: 1 },
             ].map((stat, i) => (
               <div key={i} style={{ background: "rgba(255,255,255,0.02)", padding: "48px 36px", textAlign: "center" }}>
@@ -731,7 +780,7 @@ export default function Portfolio() {
           <div style={{ marginBottom: 80 }}>
             <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#E8FC73", letterSpacing: 3, textTransform: "uppercase" }}>Hands-On Work</span>
             <h2 className="resp-section-heading" style={{ fontFamily: "'Instrument Serif', serif", fontSize: 56, fontWeight: 400, color: "#fff", marginTop: 16, lineHeight: 1.05 }}>
-              Projects &amp; lab<br /><span style={{ fontStyle: "italic", color: "#888" }}>experience.</span>
+              AI builds, labs<br /><span style={{ fontStyle: "italic", color: "#888" }}>&amp; coursework.</span>
             </h2>
           </div>
           <div>{PROJECTS.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}</div>
@@ -777,7 +826,7 @@ export default function Portfolio() {
                 fontFamily: "'Instrument Serif', serif", fontSize: 48, fontWeight: 400, color: "#fff", marginTop: 16, marginBottom: 32,
                 opacity: aboutInView ? 1 : 0, transform: aboutInView ? "translateY(0)" : "translateY(30px)",
                 transition: "all 0.8s cubic-bezier(0.33,1,0.68,1)",
-              }}>Offense informs<br /><span style={{ color: "#888", fontStyle: "italic" }}>defense.</span></h2>
+              }}>People, systems<br /><span style={{ color: "#888", fontStyle: "italic" }}>&amp; AI.</span></h2>
               <div style={{ width: "100%", aspectRatio: "3/4", borderRadius: 16, background: "#111", border: "1px solid rgba(255,255,255,0.05)", overflow: "hidden", position: "relative" }}>
                 <img src="/images/headshot.jpg" alt="Brandon Thackwell" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", filter: "brightness(0.85) saturate(0.9)" }} />
                 <div style={{ position: "absolute", bottom: 24, left: 24, right: 24, zIndex: 2 }}>
@@ -790,19 +839,19 @@ export default function Portfolio() {
             <div style={{ paddingTop: 60 }}>
               {[
                 {
-                  text: "I'm Brandon Thackwell, a cybersecurity professional based in Menifee, California. My academic focus has been on offensive and defensive security: ethical hacking, penetration testing, network defense, and systems-level programming in C/C++ and x86 assembly.",
+                  text: "I'm Brandon Thackwell, based in Menifee, California. I like figuring out why things break and making them work: networks, computers, workflows, and lately, teams of AI agents.",
                   size: 20, color: "#ccc", delay: "0.2s"
                 },
                 {
-                  text: "I hold an AS in Computer Networking with a Security emphasis and an AA in Math & Science from Coastline College — both earned with a 3.6 GPA. I'm currently completing an Associate for Transfer in Computer Science at Mt. San Jacinto College with plans to transfer to CSUSM for a BS in Software Engineering.",
+                  text: "In 2026 I went deep on AI. I've built and run multi-agent workflows end to end: a five-agent crew that made a YouTube video in 48 hours, an AI video-editing pipeline, a voice-logged nutrition app backed by Supabase, and a self-hosted agent team on a Linux server. What I've learned is that the real work is writing clear instructions, setting permissions, and checking the output.",
                   size: 17, color: "#888", delay: "0.3s"
                 },
                 {
-                  text: "Outside of coursework, I maintain a virtualized home pentest lab, work full-time at BJ's Brewhouse (where I was promoted twice in two years based on reliability and accuracy), and previously co-founded ExclusiveCereal — an online retail business featured in VICE in 2019.",
+                  text: "My foundation is networking and security: an AS in Computer Networking with a Security emphasis and an AA in Math & Science from Coastline College (both 3.6 GPA), a home pentest lab with ten documented write-ups, and an AS-T in Computer Science in progress at Mt. San Jacinto College. I'm studying for CompTIA Security+, with an exam target of Spring 2027.",
                   size: 17, color: "#888", delay: "0.4s"
                 },
                 {
-                  text: "I'm pursuing my CompTIA Security+ certification with a target completion of June 2026, and actively seeking entry-level roles in security operations, IT security analysis, or IT support with a security focus in the Inland Empire area.",
+                  text: "I've spent the last three years in fast-paced hospitality at BJ's Brewhouse (promoted twice in two years), solving people's problems in real time, and I co-founded ExclusiveCereal, an online store featured in VICE. I'm looking for an entry-level role in IT support, technical or software support, or security operations: on-site in the Inland Empire, remote, or a relocation for the right fit.",
                   size: 17, color: "#888", delay: "0.5s"
                 },
               ].map((p, i) => (
@@ -825,7 +874,7 @@ export default function Portfolio() {
                 <div style={{ marginTop: 48 }}>
                   <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#555", letterSpacing: 3, textTransform: "uppercase", display: "block", marginBottom: 20 }}>Tools &amp; Technologies</span>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                    {["Kali Linux", "Wireshark", "Metasploit", "Nmap", "Burp Suite", "Windows Server", "Active Directory", "TCP/IP", "DNS", "DHCP", "Firewalls", "VPNs", "Git", "VS Code"].map(t => (
+                    {["Claude Code", "MCP", "Grok Bot", "Gemini API", "Windows 10/11", "Windows Server", "Active Directory", "Linux", "TCP/IP", "DNS", "DHCP", "Firewalls", "Kali Linux", "Wireshark", "Nmap", "Metasploit", "Python", "React", "TypeScript", "Supabase", "PostgreSQL", "Cloudflare", "Netlify", "Git", "Google Workspace"].map(t => (
                       <span key={t} style={{
                         fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#888",
                         border: "1px solid rgba(255,255,255,0.08)", padding: "8px 16px",
@@ -841,23 +890,24 @@ export default function Portfolio() {
 
         {/* ═══ CONTACT ═══ */}
         <section id="contact" className="resp-contact" style={{ padding: "140px 48px", textAlign: "center", borderTop: "1px solid rgba(255,255,255,0.06)", position: "relative", overflow: "hidden" }}>
-          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle, rgba(232,252,115,0.04), transparent 70%)", filter: "blur(80px)" }} />
+          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle, rgba(232,252,115,0.04), transparent 70%)", filter: "blur(80px)", pointerEvents: "none" }} />
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#E8FC73", letterSpacing: 3, textTransform: "uppercase" }}>Get in Touch</span>
           <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 72, fontWeight: 400, color: "#fff", margin: "24px auto 32px", maxWidth: 720, lineHeight: 1.05 }}>
-            Let's secure<br /><span style={{ fontStyle: "italic", color: "#888" }}>what matters.</span>
+            Let's build something<br /><span style={{ fontStyle: "italic", color: "#888" }}>that works.</span>
           </h2>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 18, color: "#555", maxWidth: 520, margin: "0 auto 48px", lineHeight: 1.7 }}>
-            Seeking entry-level cybersecurity roles in the Inland Empire area.
-            I'd love to hear about opportunities where I can contribute and keep learning.
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 18, color: "#666", maxWidth: 560, margin: "0 auto 48px", lineHeight: 1.7 }}>
+            Open to entry-level IT support, technical and software support, and security operations
+            roles: on-site in the Inland Empire, remote, or a relocation for the right fit.
           </p>
-          <a href="mailto:b.thackwell@icloud.com?subject=Opportunity%20%E2%80%94%20Found%20You%20Through%20Your%20Portfolio&body=Hi%20Brandon%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20opportunity.%0A%0ABest%20regards" className="hoverable" style={{ display: "inline-block", fontFamily: "'Geist Mono', monospace", fontSize: 13, color: "#0a0a0a", background: "#E8FC73", textDecoration: "none", padding: "18px 48px", borderRadius: 100, letterSpacing: 2, textTransform: "uppercase", fontWeight: 500, position: "relative", zIndex: 10 }}>b.thackwell@icloud.com</a>
+          <a href={`mailto:${CONTACT_EMAIL}?subject=Opportunity%20%E2%80%94%20Found%20You%20Through%20Your%20Portfolio&body=Hi%20Brandon%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20opportunity.%0A%0ABest%20regards`} className="hoverable" style={{ display: "inline-block", fontFamily: "'Geist Mono', monospace", fontSize: 13, color: "#0a0a0a", background: "#E8FC73", textDecoration: "none", padding: "18px 48px", borderRadius: 100, letterSpacing: 2, textTransform: "uppercase", fontWeight: 500, position: "relative", zIndex: 10, maxWidth: "100%", overflowWrap: "anywhere" }}>{CONTACT_EMAIL}</a>
           <div style={{ marginTop: 24, fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#555", letterSpacing: 1 }}>
-            (951) 282-7553 &nbsp;·&nbsp; Menifee, CA
+            {CONTACT_PHONE} &nbsp;·&nbsp; Menifee, CA
           </div>
           <div className="social-links" style={{ display: "flex", justifyContent: "center", gap: 32, marginTop: 48, position: "relative", zIndex: 10 }}>
             {[
               { name: "GitHub", url: "https://github.com/bramdonthackwell12-blip" },
               { name: "LinkedIn", url: "https://www.linkedin.com/in/brandon-thackwell-113773324/" },
+              { name: "YouTube", url: YOUTUBE_URL },
               { name: "TryHackMe", url: "https://tryhackme.com/p/bramdon.thackwell12" },
               { name: "HackTheBox", url: "https://profile.hackthebox.com/profile/019dd768-32f8-73b6-bc9b-2f7877283b6f" },
             ].map(s => (
