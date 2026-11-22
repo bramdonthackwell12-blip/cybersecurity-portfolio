@@ -7,10 +7,10 @@ import * as THREE from "three";
    ═══════════════════════════════════════════════ */
 
 // Google Doc resume, shared as "Anyone with the link can view"
-const RESUME_URL = "https://docs.google.com/document/d/1r0EBYtUdedDnGDTdwPqbb0fYgpyR4-Dm55RVSw2XVLA/preview";
+const RESUME_URL = "https://docs.google.com/document/d/1Abg64dJO2jxW87noXZiTps1EvXl1v_8AHgdkW_3JBt0/preview";
 
 // Contact details live here so they change in one place
-const CONTACT_EMAIL = "b.thackwell@icloud.com";
+const CONTACT_EMAIL = "thackwell.brandon@gmail.com";
 const CONTACT_PHONE = "(951) 282-7553";
 const YOUTUBE_URL = "https://www.youtube.com/@BrandonThackwell";
 
