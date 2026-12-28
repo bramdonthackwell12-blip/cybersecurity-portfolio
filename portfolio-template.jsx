@@ -344,12 +344,12 @@ function ThreeHero() {
     };
   }, []);
 
+  // The fade has to reach transparent before the canvas ends, or the rings get a hard edge.
+  const fade = "radial-gradient(ellipse 73% 62% at 59% 50%, black 30%, transparent 80%)";
   return (
     <div ref={mountRef} style={{
-      position: "absolute", top: 0, right: 0, width: "55%", height: "100%", opacity: 0.85,
-      pointerEvents: "none",
-      maskImage: "radial-gradient(ellipse 80% 70% at 60% 50%, black 30%, transparent 80%)",
-      WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 60% 50%, black 30%, transparent 80%)",
+      position: "absolute", top: 0, right: "-2.5%", width: "60%", height: "100%", opacity: 0.85,
+      pointerEvents: "none", maskImage: fade, WebkitMaskImage: fade,
     }} />
   );
 }
