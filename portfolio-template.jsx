@@ -42,7 +42,7 @@ const PROJECTS = [
     title: "Morsel",
     category: "Full-Stack / AI Automation",
     year: "2026",
-    description: "A phone web app that replaced a paid nutrition tracker. Meals are logged by voice or text in seconds; a scheduled Claude Code task analyzes each entry in the background and writes the results to PostgreSQL. Secrets stay out of the code, and the agent can reach the database through one API only.",
+    description: "A phone web app built to replace a paid nutrition tracker. Meals are logged by voice or text in seconds; a scheduled Claude Code task analyzes each entry in the background and writes the results to PostgreSQL. Secrets stay out of the code, and the agent can reach the database through one API only.",
     tech: ["React", "TypeScript", "Supabase", "PostgreSQL", "Cloudflare Workers"],
     color: "#FC73A8",
     image: "/images/morsel-hero.jpg",
