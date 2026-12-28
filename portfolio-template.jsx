@@ -45,7 +45,8 @@ const PROJECTS = [
     description: "A phone web app that replaced a paid nutrition tracker. Meals are logged by voice or text in seconds; a scheduled Claude Code task analyzes each entry in the background and writes the results to PostgreSQL. Secrets stay out of the code, and the agent can reach the database through one API only.",
     tech: ["React", "TypeScript", "Supabase", "PostgreSQL", "Cloudflare Workers"],
     color: "#FC73A8",
-    image: "/images/morsel.svg",
+    image: "/images/morsel-hero.jpg",
+    url: "https://github.com/bramdonthackwell12-blip/morsel-app",
   },
   {
     id: 4,
